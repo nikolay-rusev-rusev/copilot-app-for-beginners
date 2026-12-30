@@ -40,8 +40,18 @@ export function filterBooks(bookList: Book[], filters: BookFiltersState) {
 
 export default function App() {
   const [filters, setFilters] = useState<BookFiltersState>(defaultFilters);
-  const genres = useMemo(() => [...new Set(books.map((book) => book.genre))].sort(), []);
-  const filteredBooks = useMemo(() => filterBooks(books, filters), [filters]);
+  const [bookList, setBookList] = useState<Book[]>(books);
+  const genres = useMemo(
+    () => [...new Set(bookList.map((book) => book.genre))].sort(),
+    [bookList]
+  );
+  const filteredBooks = useMemo(() => filterBooks(bookList, filters), [bookList, filters]);
+
+  function toggleRead(bookId: number) {
+    setBookList((current) =>
+      current.map((book) => (book.id === bookId ? { ...book, isRead: !book.isRead } : book))
+    );
+  }
 
   return (
     <main className="app-shell">
@@ -77,7 +87,7 @@ export default function App() {
         {filteredBooks.length > 0 ? (
           <div className="book-grid">
             {filteredBooks.map((book) => (
-              <BookCard key={book.id} book={book} />
+              <BookCard key={book.id} book={book} onToggleRead={() => toggleRead(book.id)} />
             ))}
           </div>
         ) : (

@@ -3,9 +3,13 @@ import type { Book } from "../data/books";
 
 type BookCardProps = {
   book: Book;
+  onToggleRead: () => void;
 };
 
-export function BookCard({ book }: BookCardProps) {
+export function BookCard({ book, onToggleRead }: BookCardProps) {
+  const statusLabel = book.isRead ? "Read" : "Unread";
+  const nextStatus = book.isRead ? "unread" : "read";
+
   return (
     <article className="book-card" aria-label={`${book.title} by ${book.author}`}>
       <div className="book-card__header">
@@ -22,9 +26,14 @@ export function BookCard({ book }: BookCardProps) {
       <p className="book-card__author">by {book.author}</p>
       <div className="book-card__meta">
         <span>{book.rating}/5 rating</span>
-        <span className={book.isRead ? "status status--read" : "status status--unread"}>
-          {book.isRead ? "Read" : "Unread"}
-        </span>
+        <button
+          type="button"
+          className={book.isRead ? "status status--read" : "status status--unread"}
+          aria-label={`${statusLabel}: mark ${book.title} as ${nextStatus}`}
+          onClick={onToggleRead}
+        >
+          {statusLabel}
+        </button>
       </div>
     </article>
   );

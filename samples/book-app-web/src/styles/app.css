@@ -199,9 +199,16 @@ select {
 
 .status {
   padding: 6px 10px;
+  border: 0;
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 800;
+  cursor: pointer;
+}
+
+.status:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
 }
 
 .status--read {
@@ -209,9 +216,17 @@ select {
   background: #d1fae5;
 }
 
+.status--read:hover {
+  background: #a7f3d0;
+}
+
 .status--unread {
   color: #7c2d12;
   background: #ffedd5;
+}
+
+.status--unread:hover {
+  background: #fed7aa;
 }
 
 .empty-state {
